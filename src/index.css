@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-redrose-50: #fff1f2;
+  --color-redrose-100: #ffe4e6;
+  --color-redrose-200: #fecdd3;
+  --color-redrose-300: #fda4af;
+  --color-redrose-400: #fb7185;
+  --color-redrose-500: #f43f5e;
+  --color-redrose-600: #e11d48;
+  --color-redrose-700: #be123c;
+  --color-redrose-800: #9f1239;
+  --color-redrose-900: #881337;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* ==================== Rich Editor Base ==================== */
+.rich-editor .ql-toolbar.ql-snow {
+  border-radius: 12px 12px 0 0;
+  padding: 8px;
+  padding-right: 80px;
+}
+
+.rich-editor .ql-container.ql-snow {
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.rich-editor .ql-editor {
+  padding: 16px;
+  line-height: 1.7;
+}
+
+.rich-editor .ql-editor.ql-blank::before {
+  font-style: normal;
+}
+
+.rich-editor .ql-toolbar.ql-snow .ql-formats {
+  margin-right: 8px;
+}
+
+/* ==================== Hover Accent ==================== */
+.rich-editor .ql-snow button:hover .ql-stroke,
+.rich-editor .ql-snow .ql-picker-label:hover .ql-stroke {
+  stroke: #e11d48;
+}
+
+.rich-editor .ql-snow button:hover .ql-fill,
+.rich-editor .ql-snow .ql-picker-label:hover .ql-fill {
+  fill: #e11d48;
+}
+
+.rich-editor .ql-snow button.ql-active .ql-stroke {
+  stroke: #e11d48;
+}
+
+.rich-editor .ql-snow button.ql-active .ql-fill {
+  fill: #e11d48;
+}
+
+.rich-editor .ql-snow .ql-picker-item:hover {
+  color: #e11d48;
+}
+
+/* ==================== Remove default backgrounds ==================== */
+.rich-editor .ql-editor * {
+  background-color: transparent !important;
+}
+
+.rich-editor .ql-editor [style*="background-color: rgb"]:not([style*="background-color: rgb(255, 255, 255)"]):not([style*="background-color: rgb(0, 0, 0)"]) {
+  background-color: revert !important;
+}
+
+.rich-editor .ql-editor [style*="background-color: #"]:not([style*="background-color: #fff"]):not([style*="background-color: #ffffff"]):not([style*="background-color: #000"]):not([style*="background-color: #000000"]) {
+  background-color: revert !important;
+}
+
+.rich-editor .ql-editor [style*="background-color: rgba"],
+.rich-editor .ql-editor [style*="background-color: hsl"] {
+  background-color: revert !important;
+}
+
+/* ==================== CMS Preview Fix ==================== */
+.prose * {
+  background-color: transparent !important;
+}
+
+.prose [style*="background-color: rgb"]:not([style*="background-color: rgb(255, 255, 255)"]):not([style*="background-color: rgb(0, 0, 0)"]) {
+  background-color: revert !important;
+}
+
+.prose [style*="background-color: #"]:not([style*="background-color: #fff"]):not([style*="background-color: #ffffff"]):not([style*="background-color: #000"]):not([style*="background-color: #000000"]) {
+  background-color: revert !important;
+}
+
+.prose [style*="background-color: rgba"],
+.prose [style*="background-color: hsl"] {
+  background-color: revert !important;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 640px) {
+  .rich-editor .ql-toolbar.ql-snow {
+    padding: 4px;
+    padding-right: 70px;
+  }
+  .rich-editor .ql-toolbar.ql-snow .ql-formats {
+    margin-right: 4px;
+    margin-bottom: 2px;
+  }
+  .rich-editor .ql-editor {
+    padding: 12px;
+  }
+}
