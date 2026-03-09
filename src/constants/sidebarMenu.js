@@ -15,9 +15,11 @@ export const MENU_ITEMS = [
       { id: 'home', label: 'Home Page' },
       { id: 'about', label: 'About Page' },
       { id: 'vision', label: 'Vision & Mission' },
+      { id: 'journey', label: 'Journey & Milestones' },
       { id: 'gallery', label: 'Gallery' },
       { id: 'contact', label: 'Contact' },
-      { id: 'mediaEvents', label: 'Media & Events' }
+      { id: 'mediaEvents', label: 'Media & Events' }, 
+      { id: 'services', label: 'Services' },
     ],
   },
   {

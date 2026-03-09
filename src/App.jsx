@@ -8,8 +8,10 @@ import GallerySection from './components/gallery/GallerySection'
 import ContactSection from './components/contact/ContactSection'
 import VendorSection from './components/vendor/VendorSection'
 import VisionSection from './components/vision/VisionSection'
+import JourneySection from './components/journey/JourneySection'
 import PlaceholderPage from './components/pages/PlaceholderPage'
 import MediaEventsSection from './components/mediaEvents/MediaEventsSection'
+import ServicesSection from './components/services/ServicesSection'  // ← ADD
 
 const PLACEHOLDER_PAGES = {
   dashboard: {
@@ -42,14 +44,18 @@ function App() {
         return <AboutSection />
       case 'vision':
         return <VisionSection />
+      case 'journey':
+        return <JourneySection />
       case 'gallery':
         return <GallerySection />
       case 'contact':
         return <ContactSection />
       case 'vendor':
         return <VendorSection />
-      case 'mediaEvents': 
+      case 'mediaEvents':
         return <MediaEventsSection />
+      case 'services':                    // ← ADD
+        return <ServicesSection />
       default: {
         const page = PLACEHOLDER_PAGES[activeSection]
         if (page) return <PlaceholderPage title={page.title} iconPath={page.icon} />
