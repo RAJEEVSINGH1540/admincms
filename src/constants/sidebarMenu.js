@@ -14,21 +14,23 @@ export const MENU_ITEMS = [
     children: [
       { id: 'home', label: 'Home Page' },
       { id: 'about', label: 'About Page' },
+      { id: 'aboutus', label: 'About Us' },
       { id: 'vision', label: 'Vision & Mission' },
       { id: 'journey', label: 'Journey & Milestones' },
       { id: 'gallery', label: 'Gallery' },
       { id: 'contact', label: 'Contact' },
-      { id: 'mediaEvents', label: 'Media & Events' }, 
+      { id: 'mediaEvents', label: 'Media & Events' },
       { id: 'services', label: 'Services' },
+      { id: 'mediaDetail', label: 'Media Detail' },
     ],
   },
   {
-    id: 'forms',
-    label: 'Forms',
+    id: 'vendorManagement',
+    label: 'Vendor Management',
     type: 'dropdown',
     icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
     children: [
-      { id: 'vendor', label: 'Vendor / Supplier' },
+      { id: 'vendor', label: 'All Vendors & Forms' },
     ],
   },
   {

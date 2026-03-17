@@ -4,14 +4,16 @@ import Navbar from './components/layout/Navbar'
 import Sidebar from './components/layout/Sidebar'
 import HomeSection from './components/home/HomeSection'
 import AboutSection from './components/about/AboutSection'
+import AboutUsSection from './components/aboutus/AboutUsSection'
 import GallerySection from './components/gallery/GallerySection'
-import ContactSection from './components/contact/ContactSection'
 import VendorSection from './components/vendor/VendorSection'
 import VisionSection from './components/vision/VisionSection'
 import JourneySection from './components/journey/JourneySection'
 import PlaceholderPage from './components/pages/PlaceholderPage'
 import MediaEventsSection from './components/mediaEvents/MediaEventsSection'
-import ServicesSection from './components/services/ServicesSection'  // ← ADD
+import ServicesSection from './components/services/ServicesSection'
+import ContactSection from './components/contactus/ContactSection'
+import MediaDetailSection from './components/mediaDetail/MediaDetailSection'
 
 const PLACEHOLDER_PAGES = {
   dashboard: {
@@ -42,6 +44,8 @@ function App() {
         return <HomeSection />
       case 'about':
         return <AboutSection />
+      case 'aboutus':
+        return <AboutUsSection />
       case 'vision':
         return <VisionSection />
       case 'journey':
@@ -50,12 +54,16 @@ function App() {
         return <GallerySection />
       case 'contact':
         return <ContactSection />
+      // case 'contact':
+      //   return <ContactSection />
       case 'vendor':
         return <VendorSection />
       case 'mediaEvents':
         return <MediaEventsSection />
-      case 'services':                    // ← ADD
+      case 'services':
         return <ServicesSection />
+      case 'mediaDetail':
+        return <MediaDetailSection />
       default: {
         const page = PLACEHOLDER_PAGES[activeSection]
         if (page) return <PlaceholderPage title={page.title} iconPath={page.icon} />

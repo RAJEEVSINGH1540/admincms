@@ -1,55 +1,27 @@
-// src/api/vendorApi.js (CMS Admin Panel)
+// src/api/vendorApi.js
 import axiosInstance from './axiosInstance'
 
-export const vendorApi = {
-  // ==================== FORM CONFIG ====================
-  getAllForms: async () => {
-    const res = await axiosInstance.get('/vendor/forms')
-    return res.data
-  },
+// ==================== VENDOR USERS ====================
+export const getAllVendors = () => axiosInstance.get('/vendor/users')
+export const getVendorsByStatus = (status) => axiosInstance.get(`/vendor/users/status/${status}`)
+export const getVendorById = (id) => axiosInstance.get(`/vendor/users/${id}`)
+export const verifyOrRejectVendor = (id, data) => axiosInstance.put(`/vendor/users/${id}/verify`, data)
+export const toggleVendorActive = (id) => axiosInstance.put(`/vendor/users/${id}/toggle-active`)
+export const deleteVendor = (id) => axiosInstance.delete(`/vendor/users/${id}`)
 
-  createForm: async (data) => {
-    const res = await axiosInstance.post('/vendor/forms', data)
-    return res.data
-  },
+// ==================== FORM FIELDS ====================
+export const getAllFormFields = () => axiosInstance.get('/vendor/forms')
+export const getActiveFormFields = () => axiosInstance.get('/vendor/forms/active')
+export const createFormField = (data) => axiosInstance.post('/vendor/forms', data)
+export const updateFormField = (id, data) => axiosInstance.put(`/vendor/forms/${id}`, data)
+export const deleteFormField = (id) => axiosInstance.delete(`/vendor/forms/${id}`)
 
-  updateForm: async (id, data) => {
-    const res = await axiosInstance.put(`/vendor/forms/${id}`, data)
-    return res.data
-  },
+// ==================== NOTIFICATIONS ====================
+export const getAllNotifications = () => axiosInstance.get('/vendor/notifications')
+export const getUnreadNotifications = () => axiosInstance.get('/vendor/notifications/unread')
+export const markNotificationAsRead = (id) => axiosInstance.put(`/vendor/notifications/${id}/read`)
+export const markAllNotificationsAsRead = () => axiosInstance.put('/vendor/notifications/read-all')
+export const deleteNotification = (id) => axiosInstance.delete(`/vendor/notifications/${id}`)
 
-  deleteForm: async (id) => {
-    const res = await axiosInstance.delete(`/vendor/forms/${id}`)
-    return res.data
-  },
-
-  // ==================== REGISTERED VENDORS ====================
-  getVendorUsers: async (page = 0, size = 10) => {
-    const res = await axiosInstance.get('/vendor/users', {
-      params: { page, size },
-    })
-    return res.data
-  },
-
-  getUnverifiedUsers: async (page = 0, size = 10) => {
-    const res = await axiosInstance.get('/vendor/users/unverified', {
-      params: { page, size },
-    })
-    return res.data
-  },
-
-  getUnverifiedCount: async () => {
-    const res = await axiosInstance.get('/vendor/users/unverified-count')
-    return res.data
-  },
-
-  deleteVendorUser: async (id) => {
-    const res = await axiosInstance.delete(`/vendor/users/${id}`)
-    return res.data
-  },
-
-  toggleUserActive: async (id) => {
-    const res = await axiosInstance.patch(`/vendor/users/${id}/toggle-active`)
-    return res.data
-  },
-}
+// ==================== STATS ====================
+export const getVendorStats = () => axiosInstance.get('/vendor/stats')
